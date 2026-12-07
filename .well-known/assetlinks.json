@@ -3,6 +3,9 @@
   "target": {
     "namespace": "android_app",
     "package_name": "com.mucmaps",
-    "sha256_cert_fingerprints": ["30:A1:C8:25:4E:61:14:5D:E5:D2:3B:28:24:19:1D:6D:CA:7B:C4:6C:27:6C:9B:0B:EA:B7:94:65:98:72:5C:4E"]
+    "sha256_cert_fingerprints": [
+      "30:A1:C8:25:4E:61:14:5D:E5:D2:3B:28:24:19:1D:6D:CA:7B:C4:6C:27:6C:9B:0B:EA:B7:94:65:98:72:5C:4E",
+      "2A:04:7E:CA:9C:6B:06:6D:0A:A1:52:72:77:5F:7B:29:EF:CB:24:61:7B:AD:69:A2:8D:BA:40:B1:AF:A6:8A:28"
+    ]
   }
 }]
