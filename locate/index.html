@@ -475,6 +475,74 @@
       height: 15px;
     }
 
+    /* How to Use Video Card */
+    .video-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 22px 20px;
+      box-shadow: 0 8px 24px -12px rgba(24, 24, 27, 0.08);
+      margin-bottom: 22px;
+    }
+
+    .video-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .video-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(79, 18, 17, 0.10), rgba(109, 20, 16, 0.16));
+      color: var(--burgundy-end);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .video-icon svg {
+      width: 21px;
+      height: 21px;
+    }
+
+    .video-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 3px;
+      line-height: 1.3;
+    }
+
+    .video-subtitle {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .video-frame-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #141416;
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 12px 28px -12px rgba(24, 24, 27, 0.25);
+    }
+
+    .video-frame-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
     /* Section Heading */
     .section-header {
       display: flex;
@@ -809,6 +877,33 @@
         </div>
       </section>
 
+      <section class="video-card" id="how-to-use" aria-labelledby="how-to-use-title">
+        <div class="video-header">
+          <div class="video-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none" />
+            </svg>
+          </div>
+          <div>
+            <h2 id="how-to-use-title" class="video-title" data-i18n="howToUseTitle">طريقة الاستخدام</h2>
+            <p class="video-subtitle" data-i18n="howToUseSubtitle">شاهد شرحاً عملياً سريعاً لاستخدام الخريطة الداخلية، مسح رموز QR، ومتابعة جدولك داخل التطبيق.</p>
+          </div>
+        </div>
+
+        <div class="video-frame-wrap">
+          <iframe
+            id="how-to-use-video"
+            src="https://www.youtube.com/embed/O7gYMH0DOF0?rel=0"
+            title="طريقة استخدام تطبيق Unipath"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </section>
+
       <div class="section-header">
         <h2 class="section-title" data-i18n="featuresHeading">مميزات التطبيق</h2>
       </div>
@@ -939,6 +1034,9 @@
           qrOpenCta: "افتح موقعك في تطبيق Unipath",
           iosNotice: "تطبيق Unipath متاح حاليًا لأجهزة الأندرويد فقط (ملف APK).",
           releasesLink: "عرض الإصدارات وملاحظات التحديث على GitHub",
+          howToUseTitle: "طريقة الاستخدام",
+          howToUseSubtitle: "شاهد شرحاً عملياً سريعاً لاستخدام الخريطة الداخلية، مسح رموز QR، ومتابعة جدولك داخل التطبيق.",
+          howToUseIframeTitle: "طريقة استخدام تطبيق Unipath",
           featuresHeading: "مميزات التطبيق",
           feat1Title: "خريطة داخلية متعددة الأدوار",
           feat1Desc: "رسم المسار الأقصر خطوة بخطوة بين القاعات والمعامل والسلالم، مع الوصول السريع لأقرب قاعة أو مخرج أو حمام.",
@@ -970,6 +1068,9 @@
           qrOpenCta: "Open location in Unipath",
           iosNotice: "Unipath is currently available for Android devices only (APK).",
           releasesLink: "View releases & changelog on GitHub",
+          howToUseTitle: "How to Use Unipath",
+          howToUseSubtitle: "Watch a quick walkthrough on indoor campus navigation, QR location pinning, and your academic schedule.",
+          howToUseIframeTitle: "How to use the Unipath app",
           featuresHeading: "Key Features",
           feat1Title: "Indoor Multi-Floor Map",
           feat1Desc: "Animated shortest-path routing across campus floors with one-tap lookup for the nearest hall, entrance, stairs, or restroom.",
@@ -1028,6 +1129,8 @@
             el.textContent = dict[key];
           }
         });
+
+        document.getElementById("how-to-use-video")?.setAttribute("title", dict.howToUseIframeTitle);
 
         if (persist) {
           try {
