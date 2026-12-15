@@ -877,6 +877,33 @@
         </div>
       </section>
 
+      <section class="video-card" id="app-intro" aria-labelledby="app-intro-title">
+        <div class="video-header">
+          <div class="video-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3l1.9 4.3L18.2 9l-4.3 1.9L12 15.2l-1.9-4.3L5.8 9l4.3-1.9L12 3z" />
+              <path d="M19 15l.9 2.1 2.1.9-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z" />
+            </svg>
+          </div>
+          <div>
+            <h2 id="app-intro-title" class="video-title" data-i18n="introTitle">تعرّف على Unipath</h2>
+            <p class="video-subtitle" data-i18n="introSubtitle">متتوهش تاني في الجامعة — نظرة سريعة على تطبيق Unipath وكيف يسهّل عليك التنقل ومتابعة يومك داخل الكلية.</p>
+          </div>
+        </div>
+
+        <div class="video-frame-wrap">
+          <iframe
+            id="app-intro-video"
+            src="https://www.youtube.com/embed/QZ5_7i7yqXY?rel=0"
+            title="فيديو تعريفي بتطبيق Unipath"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </section>
+
       <section class="video-card" id="how-to-use" aria-labelledby="how-to-use-title">
         <div class="video-header">
           <div class="video-icon" aria-hidden="true">
@@ -1034,6 +1061,9 @@
           qrOpenCta: "افتح موقعك في تطبيق Unipath",
           iosNotice: "تطبيق Unipath متاح حاليًا لأجهزة الأندرويد فقط (ملف APK).",
           releasesLink: "عرض الإصدارات وملاحظات التحديث على GitHub",
+          introTitle: "تعرّف على Unipath",
+          introSubtitle: "متتوهش تاني في الجامعة — نظرة سريعة على تطبيق Unipath وكيف يسهّل عليك التنقل ومتابعة يومك داخل الكلية.",
+          introIframeTitle: "فيديو تعريفي بتطبيق Unipath",
           howToUseTitle: "طريقة الاستخدام",
           howToUseSubtitle: "شاهد شرحاً عملياً سريعاً لاستخدام الخريطة الداخلية، مسح رموز QR، ومتابعة جدولك داخل التطبيق.",
           howToUseIframeTitle: "طريقة استخدام تطبيق Unipath",
@@ -1068,6 +1098,9 @@
           qrOpenCta: "Open location in Unipath",
           iosNotice: "Unipath is currently available for Android devices only (APK).",
           releasesLink: "View releases & changelog on GitHub",
+          introTitle: "Meet Unipath",
+          introSubtitle: "Never get lost on campus again — a quick look at how Unipath simplifies your daily campus navigation and schedule.",
+          introIframeTitle: "Unipath App Introduction Video",
           howToUseTitle: "How to Use Unipath",
           howToUseSubtitle: "Watch a quick walkthrough on indoor campus navigation, QR location pinning, and your academic schedule.",
           howToUseIframeTitle: "How to use the Unipath app",
@@ -1130,6 +1163,7 @@
           }
         });
 
+        document.getElementById("app-intro-video")?.setAttribute("title", dict.introIframeTitle);
         document.getElementById("how-to-use-video")?.setAttribute("title", dict.howToUseIframeTitle);
 
         if (persist) {
