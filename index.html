@@ -792,7 +792,7 @@
               <line x1="7" y1="7" x2="7.01" y2="7" />
             </svg>
             <span data-i18n="metaVersionLabel">الإصدار:</span>
-            <strong id="meta-version">v1.0.0</strong>
+            <strong id="meta-version">v2.0.0</strong>
           </span>
 
           <span class="meta-pill">
@@ -808,7 +808,7 @@
               <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
             </svg>
             <span data-i18n="metaSizeLabel">الحجم:</span>
-            <strong id="meta-size">5.1 MB</strong>
+            <strong id="meta-size">5.2 MB</strong>
           </span>
         </div>
 
@@ -816,7 +816,7 @@
           <a
             id="apk-download-btn"
             class="btn-primary"
-            href="https://github.com/mohabrabea-max/Unipath/releases/latest/download/Unipath-v1.0.0.apk"
+            href="https://github.com/mohabrabea-max/Unipath/releases/latest/download/Unipath-v2.0.0.apk"
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
@@ -1204,6 +1204,29 @@
       }
 
       // Progressive enhancement: refresh latest release link, tag, and APK size from GitHub API
+      function parseSemver(text) {
+        if (typeof text !== "string") return null;
+        const match = text.match(/v?(\d+)\.(\d+)(?:\.(\d+))?/i);
+        if (!match) return null;
+        return [
+          parseInt(match[1], 10) || 0,
+          parseInt(match[2], 10) || 0,
+          parseInt(match[3] || "0", 10) || 0
+        ];
+      }
+
+      function compareSemverDesc(a, b) {
+        if (a && b) {
+          for (let i = 0; i < 3; i++) {
+            if (b[i] !== a[i]) return b[i] - a[i];
+          }
+          return 0;
+        }
+        if (b && !a) return 1;
+        if (a && !b) return -1;
+        return 0;
+      }
+
       fetch("https://api.github.com/repos/mohabrabea-max/Unipath/releases/latest", {
         headers: { Accept: "application/vnd.github+json" }
       })
@@ -1213,19 +1236,42 @@
         })
         .then(function (release) {
           const assets = Array.isArray(release.assets) ? release.assets : [];
-          const apkAsset = assets.find(function (a) {
-            return typeof a.name === "string" && a.name.toLowerCase().endsWith(".apk");
+          const allApks = assets.filter(function (a) {
+            return typeof a.name === "string" &&
+              a.name.toLowerCase().endsWith(".apk") &&
+              typeof a.browser_download_url === "string" &&
+              a.browser_download_url.length > 0;
           });
-          if (!apkAsset || !apkAsset.browser_download_url) return;
+          if (!allApks.length) return;
 
+          const studentApks = allApks.filter(function (a) {
+            return !a.name.toLowerCase().includes("admin");
+          });
+          const candidates = studentApks.length ? studentApks : allApks;
+          candidates.sort(function (a, b) {
+            const verDiff = compareSemverDesc(parseSemver(a.name), parseSemver(b.name));
+            if (verDiff !== 0) return verDiff;
+            const timeA = Date.parse(a.updated_at || a.created_at || "") || 0;
+            const timeB = Date.parse(b.updated_at || b.created_at || "") || 0;
+            return timeB - timeA;
+          });
+
+          const apkAsset = candidates[0];
           const downloadBtn = document.getElementById("apk-download-btn");
           const versionEl = document.getElementById("meta-version");
           const sizeEl = document.getElementById("meta-size");
 
           downloadBtn.href = apkAsset.browser_download_url;
-          if (typeof release.tag_name === "string" && release.tag_name.trim()) {
-            versionEl.textContent = release.tag_name.trim();
+
+          const tagText = typeof release.tag_name === "string" ? release.tag_name.trim() : "";
+          const tagVer = parseSemver(tagText);
+          const apkVer = parseSemver(apkAsset.name);
+          if (apkVer && (!tagVer || compareSemverDesc(tagVer, apkVer) > 0)) {
+            versionEl.textContent = "v" + apkVer.join(".");
+          } else if (tagText) {
+            versionEl.textContent = tagText;
           }
+
           if (typeof apkAsset.size === "number" && apkAsset.size > 0) {
             sizeEl.textContent = (apkAsset.size / (1024 * 1024)).toFixed(1) + " MB";
           }
